@@ -1,0 +1,19 @@
+name: Update database
+
+on:
+  schedule:
+    - cron: '05 20 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update-database:
+    uses: garminwizard/garminwizard/.github/workflows/update-database.yml@main
